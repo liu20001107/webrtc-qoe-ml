@@ -1,0 +1,9 @@
+Transport_Mode,Network_Phase,N_Windows,RTT_ms_Mean_SD,Bitrate_kbps_Mean,Loss_Rate_pct_Mean,Jitter_ms_Mean,JB_Delay_ms_Mean,FPS_Mean,Avg_QP_Mean,Freeze_Rate_pct
+UDP_Standard,good_wan,144,29.9 ± 2.1,1702.2,0.0,6.2,64.9,29.43,23.4,0.0
+UDP_Standard,moderate_loss_jitter,144,97.7 ± 17.4,685.9,0.0,8.8,689.6,29.06,60.8,1.39
+UDP_Standard,congested_bottleneck,144,182.2 ± 26.9,230.6,0.17,12.3,1430.1,23.97,79.8,15.28
+UDP_Standard,severe_impairment,144,287.2 ± 43.3,59.3,1.11,35.2,1487.1,11.28,105.1,43.75
+TCP_Fallback,good_wan,144,41.3 ± 5.8,1702.2,0.0,12.2,85.7,29.39,23.4,0.0
+TCP_Fallback,moderate_loss_jitter,144,172.2 ± 59.6,683.3,0.0,32.5,930.1,28.17,58.1,0.0
+TCP_Fallback,congested_bottleneck,144,316.7 ± 101.1,206.6,0.0,50.5,1394.7,20.83,82.9,20.14
+TCP_Fallback,severe_impairment,144,4870.5 ± 4955.3,80.4,4.53,152.4,1225.0,7.28,91.1,85.42

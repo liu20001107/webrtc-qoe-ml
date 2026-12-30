@@ -1,0 +1,540 @@
+{
+  "dataset_summary": {
+    "source_csv": "/home/user/文件/mediasoup-sfu/tests/transport_qoe_dataset.csv",
+    "total_stream_windows": 1152,
+    "positive_freeze_windows": 239,
+    "positive_freeze_rate_pct": 20.75,
+    "runs": [
+      1,
+      2
+    ],
+    "videos": [
+      "bus_cif.y4m",
+      "foreman_cif.y4m"
+    ],
+    "transport_modes": [
+      "UDP_Standard",
+      "TCP_Fallback"
+    ],
+    "num_pro_features": 45,
+    "pro_features": [
+      "pkts_rx_per_sec",
+      "pkts_lost_per_sec",
+      "packet_loss_rate_pct",
+      "retx_per_sec",
+      "retransmission_ratio_pct",
+      "jitter_buffer_headroom_ms",
+      "nack_per_sec",
+      "pli_delta",
+      "frames_dropped_delta",
+      "bytes_per_pkt",
+      "is_tcp_transport",
+      "log_rtt",
+      "log_jitter",
+      "log_jb_delay",
+      "log_bitrate",
+      "rtt_inflation_ratio",
+      "bitrate_drop_ratio",
+      "pps_drop_ratio",
+      "jitter_inflation_ratio",
+      "jb_inflation_ratio",
+      "log_rtt_ema3",
+      "log_rtt_delta",
+      "bw_ratio_ema3",
+      "bw_ratio_delta",
+      "pps_ratio_ema3",
+      "pps_ratio_delta",
+      "log_jit_ema3",
+      "log_jit_delta",
+      "log_jbd_ema3",
+      "log_jbd_delta",
+      "nack_ps_ema3",
+      "loss_pct_ema3",
+      "bw_ratio_min3",
+      "pps_ratio_min3",
+      "log_rtt_max3",
+      "jb_target_gap",
+      "jb_target_ratio",
+      "unrecovered_loss_ps",
+      "congestion_pressure",
+      "bw_to_rtt_efficiency",
+      "bitrate_drop_ratio_lag1",
+      "pps_drop_ratio_lag1",
+      "log_rtt_lag1",
+      "log_jitter_lag1",
+      "log_jb_delay_lag1"
+    ],
+    "leakage_free_guarantee": "Strictly excludes fps, avg_inter_frame_delay_ms, frames_decoded_delta, avg_decode_time_ms, freeze_*"
+  },
+  "current_window_6fold_stream_cv": {
+    "RF-Pro (RF+ET)": {
+      "mean_calibrated_threshold": 0.588,
+      "accuracy": 96.18,
+      "precision": 90.46,
+      "recall": 91.21,
+      "f1_score": 90.83,
+      "roc_auc": 98.94,
+      "pr_auc": 94.99,
+      "confusion_matrix": [
+        [
+          890,
+          23
+        ],
+        [
+          21,
+          218
+        ]
+      ]
+    },
+    "HistGBDT-Pro": {
+      "mean_calibrated_threshold": 0.517,
+      "accuracy": 96.44,
+      "precision": 90.57,
+      "recall": 92.47,
+      "f1_score": 91.51,
+      "roc_auc": 99.1,
+      "pr_auc": 96.07,
+      "confusion_matrix": [
+        [
+          890,
+          23
+        ],
+        [
+          18,
+          221
+        ]
+      ]
+    },
+    "MLP-Pro (Deep NN)": {
+      "mean_calibrated_threshold": 0.43,
+      "accuracy": 94.53,
+      "precision": 87.61,
+      "recall": 85.77,
+      "f1_score": 86.68,
+      "roc_auc": 97.4,
+      "pr_auc": 91.83,
+      "confusion_matrix": [
+        [
+          884,
+          29
+        ],
+        [
+          34,
+          205
+        ]
+      ]
+    },
+    "Ensemble-Pro (RF+ET+GBDT)": {
+      "mean_calibrated_threshold": 0.607,
+      "accuracy": 96.79,
+      "precision": 93.16,
+      "recall": 91.21,
+      "f1_score": 92.18,
+      "roc_auc": 99.04,
+      "pr_auc": 95.21,
+      "confusion_matrix": [
+        [
+          897,
+          16
+        ],
+        [
+          21,
+          218
+        ]
+      ]
+    }
+  },
+  "current_window_cross_video_loro": {
+    "RF-Pro (RF+ET)": {
+      "mean_calibrated_threshold": 0.54,
+      "accuracy": 92.27,
+      "precision": 85.71,
+      "recall": 75.31,
+      "f1_score": 80.18,
+      "roc_auc": 96.75,
+      "pr_auc": 88.26,
+      "confusion_matrix": [
+        [
+          883,
+          30
+        ],
+        [
+          59,
+          180
+        ]
+      ]
+    },
+    "HistGBDT-Pro": {
+      "mean_calibrated_threshold": 0.365,
+      "accuracy": 92.45,
+      "precision": 79.46,
+      "recall": 85.77,
+      "f1_score": 82.49,
+      "roc_auc": 96.05,
+      "pr_auc": 85.21,
+      "confusion_matrix": [
+        [
+          860,
+          53
+        ],
+        [
+          34,
+          205
+        ]
+      ]
+    },
+    "MLP-Pro (Deep NN)": {
+      "mean_calibrated_threshold": 0.39,
+      "accuracy": 91.06,
+      "precision": 82.08,
+      "recall": 72.8,
+      "f1_score": 77.16,
+      "roc_auc": 94.43,
+      "pr_auc": 82.05,
+      "confusion_matrix": [
+        [
+          875,
+          38
+        ],
+        [
+          65,
+          174
+        ]
+      ]
+    },
+    "Ensemble-Pro (RF+ET+GBDT)": {
+      "mean_calibrated_threshold": 0.49,
+      "accuracy": 92.62,
+      "precision": 82.08,
+      "recall": 82.43,
+      "f1_score": 82.25,
+      "roc_auc": 96.49,
+      "pr_auc": 87.55,
+      "confusion_matrix": [
+        [
+          870,
+          43
+        ],
+        [
+          42,
+          197
+        ]
+      ]
+    }
+  },
+  "next_window_t1_6fold_stream_cv": {
+    "RF-Pro (RF+ET)": {
+      "mean_calibrated_threshold": 0.61,
+      "accuracy": 96.4,
+      "precision": 91.63,
+      "recall": 90.78,
+      "f1_score": 91.2,
+      "roc_auc": 99.23,
+      "pr_auc": 97.29,
+      "confusion_matrix": [
+        [
+          821,
+          18
+        ],
+        [
+          20,
+          197
+        ]
+      ]
+    },
+    "HistGBDT-Pro": {
+      "mean_calibrated_threshold": 0.675,
+      "accuracy": 96.88,
+      "precision": 94.66,
+      "recall": 89.86,
+      "f1_score": 92.2,
+      "roc_auc": 99.03,
+      "pr_auc": 97.27,
+      "confusion_matrix": [
+        [
+          828,
+          11
+        ],
+        [
+          22,
+          195
+        ]
+      ]
+    },
+    "MLP-Pro (Deep NN)": {
+      "mean_calibrated_threshold": 0.407,
+      "accuracy": 94.13,
+      "precision": 84.44,
+      "recall": 87.56,
+      "f1_score": 85.97,
+      "roc_auc": 98.08,
+      "pr_auc": 93.83,
+      "confusion_matrix": [
+        [
+          804,
+          35
+        ],
+        [
+          27,
+          190
+        ]
+      ]
+    },
+    "Ensemble-Pro (RF+ET+GBDT)": {
+      "mean_calibrated_threshold": 0.623,
+      "accuracy": 96.31,
+      "precision": 91.2,
+      "recall": 90.78,
+      "f1_score": 90.99,
+      "roc_auc": 99.29,
+      "pr_auc": 97.52,
+      "confusion_matrix": [
+        [
+          820,
+          19
+        ],
+        [
+          20,
+          197
+        ]
+      ]
+    }
+  },
+  "next_window_t1_cross_video_loro": {
+    "RF-Pro (RF+ET)": {
+      "mean_calibrated_threshold": 0.4,
+      "accuracy": 92.05,
+      "precision": 76.28,
+      "recall": 88.94,
+      "f1_score": 82.13,
+      "roc_auc": 96.52,
+      "pr_auc": 85.25,
+      "confusion_matrix": [
+        [
+          779,
+          60
+        ],
+        [
+          24,
+          193
+        ]
+      ]
+    },
+    "HistGBDT-Pro": {
+      "mean_calibrated_threshold": 0.345,
+      "accuracy": 90.53,
+      "precision": 71.59,
+      "recall": 89.4,
+      "f1_score": 79.51,
+      "roc_auc": 95.91,
+      "pr_auc": 85.04,
+      "confusion_matrix": [
+        [
+          762,
+          77
+        ],
+        [
+          23,
+          194
+        ]
+      ]
+    },
+    "MLP-Pro (Deep NN)": {
+      "mean_calibrated_threshold": 0.49,
+      "accuracy": 90.15,
+      "precision": 83.04,
+      "recall": 65.44,
+      "f1_score": 73.2,
+      "roc_auc": 95.17,
+      "pr_auc": 83.97,
+      "confusion_matrix": [
+        [
+          810,
+          29
+        ],
+        [
+          75,
+          142
+        ]
+      ]
+    },
+    "Ensemble-Pro (RF+ET+GBDT)": {
+      "mean_calibrated_threshold": 0.41,
+      "accuracy": 91.38,
+      "precision": 74.23,
+      "recall": 88.94,
+      "f1_score": 80.92,
+      "roc_auc": 96.44,
+      "pr_auc": 85.43,
+      "confusion_matrix": [
+        [
+          772,
+          67
+        ],
+        [
+          24,
+          193
+        ]
+      ]
+    }
+  },
+  "rules_vs_ml_comparison": {
+    "傳統規則 1: 單看掉包率 (Loss > 2%)": {
+      "accuracy": 78.12,
+      "precision": 35.56,
+      "recall": 6.69,
+      "f1_score": 11.27,
+      "roc_auc": 51.48
+    },
+    "傳統規則 2: 單看延遲 (RTT > 400ms)": {
+      "accuracy": 84.98,
+      "precision": 70.89,
+      "recall": 46.86,
+      "f1_score": 56.42,
+      "roc_auc": 89.18
+    },
+    "傳統規則 3: 單看抖動 (Jitter > 40ms)": {
+      "accuracy": 84.81,
+      "precision": 59.7,
+      "recall": 82.43,
+      "f1_score": 69.24,
+      "roc_auc": 91.41
+    },
+    "ML 模型: MLP-Pro (Deep NN)": {
+      "accuracy": 94.53,
+      "precision": 87.61,
+      "recall": 85.77,
+      "f1_score": 86.68,
+      "roc_auc": 97.4
+    },
+    "ML 模型: RF-Pro (RF+ET)": {
+      "accuracy": 96.18,
+      "precision": 90.46,
+      "recall": 91.21,
+      "f1_score": 90.83,
+      "roc_auc": 98.94
+    },
+    "ML 模型: HistGBDT-Pro": {
+      "accuracy": 96.44,
+      "precision": 90.57,
+      "recall": 92.47,
+      "f1_score": 91.51,
+      "roc_auc": 99.1
+    },
+    "ML 模型: Ensemble-Pro (最佳集成)": {
+      "accuracy": 96.79,
+      "precision": 93.16,
+      "recall": 91.21,
+      "f1_score": 92.18,
+      "roc_auc": 99.04
+    }
+  },
+  "transport_aware_shift": {
+    "mode_feature_importances_pct": {
+      "UDP_Standard": {
+        "rtt_ms": 10.24,
+        "rx_bitrate_kbps": 42.3,
+        "packets_lost_delta": 0.16,
+        "packet_loss_rate_pct": 1.03,
+        "retransmitted_packets_delta": 1.83,
+        "jitter_ms": 34.11,
+        "jitter_buffer_delay_ms": 9.33,
+        "nack_delta": 1.0,
+        "pli_delta": 0.0,
+        "frames_dropped_delta": 0.0
+      },
+      "TCP_Fallback": {
+        "rtt_ms": 16.94,
+        "rx_bitrate_kbps": 43.0,
+        "packets_lost_delta": 0.1,
+        "packet_loss_rate_pct": 0.1,
+        "retransmitted_packets_delta": 0.0,
+        "jitter_ms": 30.04,
+        "jitter_buffer_delay_ms": 6.79,
+        "nack_delta": 2.45,
+        "pli_delta": 0.59,
+        "frames_dropped_delta": 0.0
+      }
+    },
+    "tcp_f1_loss_only_model_pct": 2.6,
+    "tcp_f1_transport_aware_ensemble_pct": 93.11
+  },
+  "top_15_pro_features_permutation_auc": [
+    {
+      "feature": "pps_drop_ratio_lag1",
+      "label_zh": "前一窗封包率衰減比 (Lag-1)",
+      "importance_pct": 33.58
+    },
+    {
+      "feature": "pps_ratio_min3",
+      "label_zh": "近3窗最低封包率比 (Min-3)",
+      "importance_pct": 12.02
+    },
+    {
+      "feature": "jitter_inflation_ratio",
+      "label_zh": "抖動相對基線膨脹比",
+      "importance_pct": 5.2
+    },
+    {
+      "feature": "bitrate_drop_ratio_lag1",
+      "label_zh": "前一窗碼率衰減比 (Lag-1)",
+      "importance_pct": 5.18
+    },
+    {
+      "feature": "rtt_inflation_ratio",
+      "label_zh": "RTT 相對基線膨脹比",
+      "importance_pct": 3.83
+    },
+    {
+      "feature": "pkts_rx_per_sec",
+      "label_zh": "接收封包速率 (pkt/s)",
+      "importance_pct": 3.78
+    },
+    {
+      "feature": "bytes_per_pkt",
+      "label_zh": "平均封包大小 (Bytes/pkt)",
+      "importance_pct": 3.52
+    },
+    {
+      "feature": "jitter_buffer_headroom_ms",
+      "label_zh": "緩衝區餘裕 (Headroom ms)",
+      "importance_pct": 2.82
+    },
+    {
+      "feature": "log_jit_delta",
+      "label_zh": "對數抖動瞬時變化 (ΔJitter)",
+      "importance_pct": 2.11
+    },
+    {
+      "feature": "pps_ratio_delta",
+      "label_zh": "封包率衰減比變化 (ΔPPS)",
+      "importance_pct": 2.06
+    },
+    {
+      "feature": "log_jitter",
+      "label_zh": "對數抖動 log(Jitter)",
+      "importance_pct": 2.02
+    },
+    {
+      "feature": "log_bitrate",
+      "label_zh": "對數接收碼率 log(Bitrate)",
+      "importance_pct": 1.93
+    },
+    {
+      "feature": "bw_ratio_min3",
+      "label_zh": "近3窗最低碼率比 (Min-3)",
+      "importance_pct": 1.89
+    },
+    {
+      "feature": "pps_ratio_ema3",
+      "label_zh": "封包率衰減比趨勢 (EMA-3)",
+      "importance_pct": 1.68
+    },
+    {
+      "feature": "pps_drop_ratio",
+      "label_zh": "封包率相對峰值衰減比",
+      "importance_pct": 1.55
+    }
+  ],
+  "training_elapsed_sec": 248.51
+}

@@ -1,0 +1,243 @@
+{
+  "unseen_video": "football_cif.y4m",
+  "total_stream_windows": 384,
+  "actual_freeze_windows": 112,
+  "actual_freeze_rate_pct": 29.17,
+  "protocol_purity": {
+    "tcp": {
+      "TCP_Fallback": 192,
+      "UDP_Standard": 0
+    },
+    "udp": {
+      "TCP_Fallback": 0,
+      "UDP_Standard": 192
+    }
+  },
+  "current_window_models": {
+    "Ensemble-Pro": {
+      "threshold_used": 0.49,
+      "accuracy": 92.97,
+      "precision": 89.72,
+      "recall": 85.71,
+      "f1_score": 87.67,
+      "roc_auc": 98.74,
+      "pr_auc": 97.13,
+      "confusion_matrix": [
+        [
+          261,
+          11
+        ],
+        [
+          16,
+          96
+        ]
+      ]
+    },
+    "HistGBDT-Pro": {
+      "threshold_used": 0.365,
+      "accuracy": 92.45,
+      "precision": 86.09,
+      "recall": 88.39,
+      "f1_score": 87.22,
+      "roc_auc": 98.49,
+      "pr_auc": 96.77,
+      "confusion_matrix": [
+        [
+          256,
+          16
+        ],
+        [
+          13,
+          99
+        ]
+      ]
+    },
+    "RF-Pro": {
+      "threshold_used": 0.54,
+      "accuracy": 93.23,
+      "precision": 91.35,
+      "recall": 84.82,
+      "f1_score": 87.96,
+      "roc_auc": 98.81,
+      "pr_auc": 97.17,
+      "confusion_matrix": [
+        [
+          263,
+          9
+        ],
+        [
+          17,
+          95
+        ]
+      ]
+    },
+    "MLP-Pro": {
+      "threshold_used": 0.39,
+      "accuracy": 92.97,
+      "precision": 93.81,
+      "recall": 81.25,
+      "f1_score": 87.08,
+      "roc_auc": 98.47,
+      "pr_auc": 96.47,
+      "confusion_matrix": [
+        [
+          266,
+          6
+        ],
+        [
+          21,
+          91
+        ]
+      ]
+    },
+    "RF-Base (10 feat)": {
+      "threshold_used": 0.5,
+      "accuracy": 91.67,
+      "precision": 87.04,
+      "recall": 83.93,
+      "f1_score": 85.45,
+      "roc_auc": 98.45,
+      "pr_auc": 96.62,
+      "confusion_matrix": [
+        [
+          258,
+          14
+        ],
+        [
+          18,
+          94
+        ]
+      ]
+    }
+  },
+  "next_window_t1_ensemble": {
+    "threshold_used": 0.41,
+    "accuracy": 92.86,
+    "precision": 90.32,
+    "recall": 84.85,
+    "f1_score": 87.5,
+    "roc_auc": 98.67,
+    "pr_auc": 97.18,
+    "confusion_matrix": [
+      [
+        228,
+        9
+      ],
+      [
+        15,
+        84
+      ]
+    ]
+  },
+  "traditional_rules": {
+    "傳統規則: Loss > 2%": {
+      "threshold_used": 0.1,
+      "accuracy": 71.35,
+      "precision": 60.0,
+      "recall": 5.36,
+      "f1_score": 9.84,
+      "roc_auc": 51.27,
+      "pr_auc": 31.89,
+      "confusion_matrix": [
+        [
+          268,
+          4
+        ],
+        [
+          106,
+          6
+        ]
+      ]
+    },
+    "傳統規則: RTT > 400ms": {
+      "threshold_used": 0.2,
+      "accuracy": 79.69,
+      "precision": 86.96,
+      "recall": 35.71,
+      "f1_score": 50.63,
+      "roc_auc": 91.37,
+      "pr_auc": 79.26,
+      "confusion_matrix": [
+        [
+          266,
+          6
+        ],
+        [
+          72,
+          40
+        ]
+      ]
+    },
+    "傳統規則: Jitter > 40ms": {
+      "threshold_used": 0.267,
+      "accuracy": 87.24,
+      "precision": 72.66,
+      "recall": 90.18,
+      "f1_score": 80.48,
+      "roc_auc": 95.64,
+      "pr_auc": 92.64,
+      "confusion_matrix": [
+        [
+          234,
+          38
+        ],
+        [
+          11,
+          101
+        ]
+      ]
+    }
+  },
+  "ensemble_pro_per_protocol": {
+    "UDP_Standard": {
+      "threshold_used": 0.49,
+      "accuracy": 92.19,
+      "precision": 83.33,
+      "recall": 90.91,
+      "f1_score": 86.96,
+      "roc_auc": 98.51,
+      "pr_auc": 96.68,
+      "confusion_matrix": [
+        [
+          127,
+          10
+        ],
+        [
+          5,
+          50
+        ]
+      ],
+      "n_samples": 192,
+      "actual_freeze_rate_pct": 28.65
+    },
+    "TCP_Fallback": {
+      "threshold_used": 0.49,
+      "accuracy": 93.75,
+      "precision": 97.87,
+      "recall": 80.7,
+      "f1_score": 88.46,
+      "roc_auc": 99.1,
+      "pr_auc": 98.1,
+      "confusion_matrix": [
+        [
+          134,
+          1
+        ],
+        [
+          11,
+          46
+        ]
+      ],
+      "n_samples": 192,
+      "actual_freeze_rate_pct": 29.69
+    }
+  },
+  "single_window_inference_latency_ms": {
+    "Ensemble-Pro": 38.99,
+    "HistGBDT-Pro": 3.37,
+    "RF-Pro": 35.51,
+    "MLP-Pro": 13.6,
+    "RF-Base (10 feat)": 12.25,
+    "Ensemble-Next (t+1)": 38.65
+  }
+}

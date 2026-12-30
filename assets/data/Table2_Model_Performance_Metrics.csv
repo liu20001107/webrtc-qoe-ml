@@ -1,0 +1,19 @@
+Evaluation_Protocol,Model,Accuracy_pct,Precision_pct,Recall_pct,F1_Score_pct,ROC_AUC_pct,PR_AUC_pct
+"6-Fold Stream CV (t->t, n=1152)",RF-Pro (RF+ET),96.18,90.46,91.21,90.83,98.94,94.99
+"6-Fold Stream CV (t->t, n=1152)",HistGBDT-Pro,96.44,90.57,92.47,91.51,99.1,96.07
+"6-Fold Stream CV (t->t, n=1152)",MLP-Pro (Deep NN),94.53,87.61,85.77,86.68,97.4,91.83
+"6-Fold Stream CV (t->t, n=1152)",Ensemble-Pro (RF+ET+GBDT),96.79,93.16,91.21,92.18,99.04,95.21
+"Cross-Video LORO (t->t, n=1152)",RF-Pro (RF+ET),92.27,85.71,75.31,80.18,96.75,88.26
+"Cross-Video LORO (t->t, n=1152)",HistGBDT-Pro,92.45,79.46,85.77,82.49,96.05,85.21
+"Cross-Video LORO (t->t, n=1152)",MLP-Pro (Deep NN),91.06,82.08,72.8,77.16,94.43,82.05
+"Cross-Video LORO (t->t, n=1152)",Ensemble-Pro (RF+ET+GBDT),92.62,82.08,82.43,82.25,96.49,87.55
+"6-Fold Stream CV (t->t+1, n=1056)",RF-Pro (RF+ET),96.4,91.63,90.78,91.2,99.23,97.29
+"6-Fold Stream CV (t->t+1, n=1056)",HistGBDT-Pro,96.88,94.66,89.86,92.2,99.03,97.27
+"6-Fold Stream CV (t->t+1, n=1056)",MLP-Pro (Deep NN),94.13,84.44,87.56,85.97,98.08,93.83
+"6-Fold Stream CV (t->t+1, n=1056)",Ensemble-Pro (RF+ET+GBDT),96.31,91.2,90.78,90.99,99.29,97.52
+"Unseen Football Holdout (t->t, n=384)",Ensemble-Pro,92.97,89.72,85.71,87.67,98.74,97.13
+"Unseen Football Holdout (t->t, n=384)",HistGBDT-Pro,92.45,86.09,88.39,87.22,98.49,96.77
+"Unseen Football Holdout (t->t, n=384)",RF-Pro,93.23,91.35,84.82,87.96,98.81,97.17
+"Unseen Football Holdout (t->t, n=384)",MLP-Pro,92.97,93.81,81.25,87.08,98.47,96.47
+"Unseen Football Holdout (t->t, n=384)",RF-Base (10 feat),91.67,87.04,83.93,85.45,98.45,96.62
+"Unseen Football Holdout (t->t+1, n=336)",Ensemble-Next (RF+ET+GBDT),92.86,90.32,84.85,87.5,98.67,97.18

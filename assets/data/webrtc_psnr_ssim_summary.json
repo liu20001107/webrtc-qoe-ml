@@ -1,0 +1,86 @@
+{
+  "UDP_Standard": {
+    "good_wan": {
+      "aligned_frames": 24,
+      "total_captures": 24,
+      "alignment_rate_pct": 100.0,
+      "psnr_mean_db": 36.04,
+      "psnr_min_db": 33.76,
+      "ssim_mean": 0.9547,
+      "visual_freeze_rate_pct": 0.0,
+      "resolution_mode": "352x288"
+    },
+    "moderate_loss_jitter": {
+      "aligned_frames": 24,
+      "total_captures": 24,
+      "alignment_rate_pct": 100.0,
+      "psnr_mean_db": 30.86,
+      "psnr_min_db": 28.14,
+      "ssim_mean": 0.881,
+      "visual_freeze_rate_pct": 0.0,
+      "resolution_mode": "352x288"
+    },
+    "congested_bottleneck": {
+      "aligned_frames": 24,
+      "total_captures": 24,
+      "alignment_rate_pct": 100.0,
+      "psnr_mean_db": 25.32,
+      "psnr_min_db": 23.22,
+      "ssim_mean": 0.6975,
+      "visual_freeze_rate_pct": 16.7,
+      "resolution_mode": "264x216"
+    },
+    "severe_impairment": {
+      "aligned_frames": 24,
+      "total_captures": 24,
+      "alignment_rate_pct": 100.0,
+      "psnr_mean_db": 27.93,
+      "psnr_min_db": 27.79,
+      "ssim_mean": 0.8219,
+      "visual_freeze_rate_pct": 91.7,
+      "resolution_mode": "264x216"
+    }
+  },
+  "TCP_Fallback": {
+    "good_wan": {
+      "aligned_frames": 24,
+      "total_captures": 24,
+      "alignment_rate_pct": 100.0,
+      "psnr_mean_db": 35.98,
+      "psnr_min_db": 33.86,
+      "ssim_mean": 0.9544,
+      "visual_freeze_rate_pct": 0.0,
+      "resolution_mode": "352x288"
+    },
+    "moderate_loss_jitter": {
+      "aligned_frames": 24,
+      "total_captures": 24,
+      "alignment_rate_pct": 100.0,
+      "psnr_mean_db": 31.81,
+      "psnr_min_db": 29.18,
+      "ssim_mean": 0.8994,
+      "visual_freeze_rate_pct": 12.5,
+      "resolution_mode": "352x288"
+    },
+    "congested_bottleneck": {
+      "aligned_frames": 24,
+      "total_captures": 24,
+      "alignment_rate_pct": 100.0,
+      "psnr_mean_db": 26.72,
+      "psnr_min_db": 24.63,
+      "ssim_mean": 0.7516,
+      "visual_freeze_rate_pct": 25.0,
+      "resolution_mode": "352x288"
+    },
+    "severe_impairment": {
+      "aligned_frames": 24,
+      "total_captures": 24,
+      "alignment_rate_pct": 100.0,
+      "psnr_mean_db": 25.08,
+      "psnr_min_db": 23.46,
+      "ssim_mean": 0.6951,
+      "visual_freeze_rate_pct": 66.7,
+      "resolution_mode": "264x216"
+    }
+  }
+}

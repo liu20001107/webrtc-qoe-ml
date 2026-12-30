@@ -3,749 +3,449 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Transport-Aware QoE Modeling for WebRTC | GitHub Research Portal</title>
+  <title>Leak-Free Transport-Aware WebRTC QoE Modeling &amp; Closed-Loop Validation</title>
   <style>
     :root {
-      --bg-dark: #0b0f19;
-      --bg-card: #111827;
-      --bg-card-hover: #1e293b;
-      --border: #1f2937;
-      --border-accent: #3b82f6;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --primary: #3b82f6;
+      --bg: #0a0f1c;
+      --bg-elev: #111827;
+      --bg-card: #161f33;
+      --border: #243047;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.16);
       --emerald: #10b981;
       --amber: #f59e0b;
-      --rose: #ef4444;
+      --rose: #f43f5e;
       --purple: #a855f7;
+      --text: #f8fafc;
+      --muted: #94a3b8;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      background-color: var(--bg-dark);
-      color: var(--text-main);
+      background: radial-gradient(circle at top center, #131c33 0%, var(--bg) 52%);
+      color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
       line-height: 1.65;
     }
-
-    /* Navbar */
     nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(11, 15, 25, 0.88);
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(10, 15, 28, 0.88);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 14px 28px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
+      padding: 13px 28px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 1.1rem;
-      color: #60a5fa;
-      text-decoration: none;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 20px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .nav-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 600;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover {
-      color: #fff;
-    }
-
-    .btn-demo {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      color: #fff !important;
-      padding: 7px 16px;
-      border-radius: 8px;
-      font-weight: 700;
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
-    }
-
-    /* Hero */
-    .hero {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 64px 24px 42px;
-      text-align: center;
-    }
-
-    .badges {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-    }
-
-    .badge {
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: rgba(59, 130, 246, 0.15);
-      border: 1px solid rgba(59, 130, 246, 0.4);
-      color: #93c5fd;
-    }
-
-    .badge.green {
-      background: rgba(16, 185, 129, 0.15);
-      border-color: rgba(16, 185, 129, 0.4);
-      color: #6ee7b7;
-    }
-
-    .badge.purple {
-      background: rgba(168, 85, 247, 0.15);
-      border-color: rgba(168, 85, 247, 0.4);
-      color: #d8b4fe;
-    }
-
-    h1 {
-      font-size: clamp(1.8rem, 3.6vw, 2.75rem);
-      font-weight: 900;
-      line-height: 1.25;
-      margin-bottom: 14px;
-      background: linear-gradient(90deg, #ffffff, #93c5fd, #6ee7b7);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .subtitle {
-      font-size: 1.15rem;
-      color: var(--text-muted);
-      max-width: 880px;
-      margin: 0 auto 30px;
-    }
-
-    .hero-actions {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-bottom: 48px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 11px 22px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      text-decoration: none;
-      transition: transform 0.15s, box-shadow 0.15s;
-      cursor: pointer;
-      border: 1px solid transparent;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-    }
-
+    .brand { font-weight: 800; font-size: 1.05rem; color: #60a5fa; text-decoration: none; letter-spacing: 0.2px; }
+    .nav-links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: color 0.2s; }
+    .nav-links a:hover { color: #fff; }
     .btn-primary {
-      background: #2563eb;
-      color: #fff;
-      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff !important; padding: 8px 16px; border-radius: 8px;
+      font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.35); transition: transform 0.15s, box-shadow 0.15s;
     }
-
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5); }
     .btn-secondary {
-      background: var(--bg-card);
-      color: var(--text-main);
-      border-color: #334155;
+      background: rgba(30, 41, 59, 0.9); border: 1px solid #3b4b69;
+      color: #e2e8f0 !important; padding: 8px 16px; border-radius: 8px;
+      font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+      transition: background 0.15s, border-color 0.15s;
     }
+    .btn-secondary:hover { background: #1e293b; border-color: #60a5fa; }
+
+    .container { max-width: 1220px; margin: 0 auto; padding: 0 24px; }
+    .hero { padding: 58px 0 36px; text-align: center; }
+    .badges { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .badge {
+      font-size: 0.78rem; font-weight: 700; padding: 4px 12px; border-radius: 999px;
+      background: var(--accent-soft); border: 1px solid rgba(59, 130, 246, 0.4); color: #93c5fd;
+    }
+    .badge.green { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.4); color: #6ee7b7; }
+    .badge.amber { background: rgba(245, 158, 11, 0.15); border-color: rgba(245, 158, 11, 0.4); color: #fcd34d; }
+    .badge.purple { background: rgba(168, 85, 247, 0.15); border-color: rgba(168, 85, 247, 0.4); color: #d8b4fe; }
+    h1 {
+      font-size: clamp(1.75rem, 3.3vw, 2.55rem); font-weight: 850; line-height: 1.24;
+      margin-bottom: 14px; letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #ffffff 0%, #93c5fd 60%, #6ee7b7 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .subtitle { max-width: 860px; margin: 0 auto 26px; color: var(--muted); font-size: 1.02rem; }
+    .hero-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
 
     /* KPI Grid */
     .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 18px;
-      max-width: 1200px;
-      margin: 0 auto;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px; margin: 34px 0 46px;
     }
-
-    .kpi-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
-      text-align: left;
-      position: relative;
-      overflow: hidden;
+    .kpi {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px 18px; text-align: left; position: relative; overflow: hidden;
     }
-
-    .kpi-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 4px;
-      height: 100%;
-      background: var(--primary);
+    .kpi::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--emerald));
     }
+    .kpi-val { font-size: 1.78rem; font-weight: 850; color: #fff; line-height: 1.15; }
+    .kpi-val.green { color: #34d399; }
+    .kpi-val.amber { color: #fbbf24; }
+    .kpi-val.blue { color: #60a5fa; }
+    .kpi-val.purple { color: #c084fc; }
+    .kpi-label { font-size: 0.86rem; font-weight: 700; color: #cbd5e1; margin-top: 6px; }
+    .kpi-sub { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
 
-    .kpi-card.green::before { background: var(--emerald); }
-    .kpi-card.amber::before { background: var(--amber); }
-    .kpi-card.purple::before { background: var(--purple); }
-
-    .kpi-val {
-      font-size: 2rem;
-      font-weight: 900;
-      color: #fff;
-      margin-bottom: 4px;
-    }
-
-    .kpi-label {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: #60a5fa;
-      margin-bottom: 6px;
-    }
-
-    .kpi-desc {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    /* Section */
-    section {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 56px 24px;
-      border-top: 1px solid var(--border);
-    }
-
-    .section-title {
-      font-size: 1.65rem;
-      font-weight: 800;
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .section-desc {
-      color: var(--text-muted);
-      margin-bottom: 28px;
-      font-size: 0.98rem;
-    }
-
-    /* 4 Split Charts Grid */
-    .split-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(520px, 1fr));
-      gap: 24px;
-    }
-
-    @media (max-width: 640px) {
-      .split-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .chart-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-
-    .chart-card:hover {
-      border-color: var(--border-accent);
-      transform: translateY(-2px);
-    }
-
-    .chart-card h3 {
-      font-size: 1.08rem;
-      margin-bottom: 6px;
-      color: #e2e8f0;
-    }
-
-    .chart-card p {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-      margin-bottom: 12px;
-    }
-
-    .chart-img-wrap {
-      background: #fff;
-      border-radius: 10px;
-      padding: 6px;
-      overflow: hidden;
-      cursor: zoom-in;
-    }
-
-    .chart-img-wrap img {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 6px;
-    }
-
-    /* Tabs */
-    .tabs {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-    }
-
-    .tab-btn {
-      background: var(--bg-card);
-      color: var(--text-muted);
-      border: 1px solid var(--border);
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .tab-btn.active, .tab-btn:hover {
-      background: #1e3a8a;
-      color: #fff;
-      border-color: #3b82f6;
-    }
-
-    .tab-pane {
-      display: none;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px;
-    }
-
-    .tab-pane.active {
-      display: block;
-    }
+    section { padding: 34px 0; border-top: 1px solid rgba(36, 48, 71, 0.7); }
+    .sec-title { font-size: 1.45rem; font-weight: 800; margin-bottom: 8px; color: #fff; }
+    .sec-desc { color: var(--muted); font-size: 0.94rem; margin-bottom: 22px; max-width: 920px; }
 
     /* Tables */
-    .table-wrap {
-      overflow-x: auto;
-      margin-top: 20px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
+    .table-wrap { overflow-x: auto; background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 22px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 11px 14px; text-align: center; border-bottom: 1px solid rgba(36, 48, 71, 0.8); }
+    th { background: rgba(15, 23, 42, 0.9); color: #93c5fd; font-weight: 700; white-space: nowrap; }
+    td:first-child, th:first-child { text-align: left; }
+    tr:last-child td { border-bottom: none; }
+    tr.highlight td { background: rgba(16, 185, 129, 0.09); font-weight: 700; color: #ecfdf5; }
+    .tag-good { color: #34d399; font-weight: 700; }
+    .tag-bad { color: #fb7185; font-weight: 700; }
+
+    /* Figures */
+    .fig-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(480px, 1fr)); gap: 20px; }
+    .fig-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px; display: flex; flex-direction: column; gap: 10px;
+      transition: border-color 0.2s, transform 0.2s;
     }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.9rem;
-      background: var(--bg-card);
+    .fig-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .fig-card.wide { grid-column: 1 / -1; }
+    .fig-img-box {
+      background: #ffffff; border-radius: 10px; padding: 10px;
+      cursor: zoom-in; display: flex; align-items: center; justify-content: center;
     }
+    .fig-img-box img { max-width: 100%; height: auto; display: block; border-radius: 4px; }
+    .fig-cap { font-size: 0.86rem; color: #cbd5e1; }
+    .fig-cap strong { color: #60a5fa; }
 
-    th, td {
-      padding: 12px 16px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
+    /* Download cards */
+    .dl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
+    .dl-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
     }
-
-    th {
-      background: #1e293b;
-      color: #93c5fd;
-      font-weight: 700;
+    .dl-card h4 { font-size: 0.96rem; color: #fff; }
+    .dl-card p { font-size: 0.82rem; color: var(--muted); }
+    .dl-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .dl-links a {
+      font-size: 0.78rem; font-weight: 700; color: #93c5fd; text-decoration: none;
+      background: rgba(59, 130, 246, 0.14); border: 1px solid rgba(59, 130, 246, 0.35);
+      padding: 5px 10px; border-radius: 6px;
     }
+    .dl-links a:hover { background: rgba(59, 130, 246, 0.28); color: #fff; }
 
-    tr:hover td {
-      background: rgba(59, 130, 246, 0.06);
-    }
-
-    .hl-green { color: #34d399; font-weight: 800; }
-    .hl-red { color: #f87171; font-weight: 700; }
-    .hl-blue { color: #60a5fa; font-weight: 800; }
-
-    /* Code block */
-    pre {
-      background: #090d16;
-      border: 1px solid #1e293b;
-      padding: 16px;
-      border-radius: 10px;
-      overflow-x: auto;
-      color: #e2e8f0;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.88rem;
-      margin-top: 10px;
-    }
-
-    /* Lightbox Modal */
+    /* Lightbox */
     #lightbox {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.88);
-      z-index: 9999;
-      justify-content: center;
-      align-items: center;
-      padding: 24px;
-      cursor: zoom-out;
+      position: fixed; inset: 0; background: rgba(5, 8, 16, 0.92);
+      display: none; align-items: center; justify-content: center; z-index: 9999; padding: 24px; cursor: zoom-out;
     }
-
-    #lightbox img {
-      max-width: 96vw;
-      max-height: 92vh;
-      border-radius: 10px;
-      background: #fff;
-      padding: 8px;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.8);
-    }
+    #lightbox img { max-width: 96vw; max-height: 92vh; background: #fff; padding: 10px; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,0.8); }
 
     footer {
-      text-align: center;
-      padding: 36px 24px;
-      border-top: 1px solid var(--border);
-      color: var(--text-muted);
-      font-size: 0.88rem;
+      text-align: center; padding: 34px 20px 48px; color: var(--muted); font-size: 0.85rem;
+      border-top: 1px solid var(--border); margin-top: 24px;
     }
+    @media (max-width: 600px) { .fig-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
 
-  <nav>
-    <a href="#" class="brand">
-      <span>📡 WebRTC-QoE-ML</span>
-    </a>
-    <div class="nav-links">
-      <a href="#comparison-4charts">有模型 vs. 沒模型 (4張圖)</a>
-      <a href="#deep-analysis">完整論文實驗圖庫</a>
-      <a href="#methodology">訓練方法與特徵工程</a>
-      <a href="#datasets">資料集與程式碼下載</a>
-      <a href="/" class="btn-demo">🎥 進入即時 WebRTC 會議室</a>
-    </div>
-  </nav>
+<nav>
+  <a class="brand" href="#">📡 WebRTC Transport-Aware QoE Research</a>
+  <div class="nav-links">
+    <a href="#results">核心數據</a>
+    <a href="#closed-loop">5 輪閉環實測</a>
+    <a href="#figures">IEEE 論文圖表</a>
+    <a href="#artifacts">論文 / 資料 / 程式碼</a>
+    <a class="btn-primary" href="IEEE_Transport_Aware_WebRTC_QoE_Paper.pdf" target="_blank">📄 閱讀 8 頁 IEEE 論文 (PDF)</a>
+  </div>
+</nav>
 
+<div class="container">
   <header class="hero">
     <div class="badges">
-      <span class="badge">WebRTC SFU (mediasoup)</span>
-      <span class="badge green">Linux Kernel tc-netem 真實損傷實測</span>
-      <span class="badge purple">RF-Pro &amp; Deep MLP-Pro (22 維時序特徵)</span>
+      <span class="badge">mediasoup v3 SFU + Linux tc-netem</span>
+      <span class="badge green">Zero Playback-Layer Leakage (45 Causal Features)</span>
+      <span class="badge purple">Zero-Shot CIF → 720p HD Transfer</span>
+      <span class="badge amber">N = 5 Paired Closed-Loop Trials (800 Frames)</span>
     </div>
-    <h1>Transport-Aware QoE Modeling for WebRTC:<br/>Predicting Playback Freezes with Machine Learning</h1>
+    <h1>Leak-Free Transport-Aware QoE Modeling &amp;<br/>Closed-Loop Playback Freeze Mitigation for WebRTC SFU</h1>
     <p class="subtitle">
-      結合瀏覽器端 W3C <code>RTCPeerConnection.getStats()</code> 即時遙測、跨傳輸協定感知（UDP / QUIC / TCP）與 22 維因果時序機器學習模型，實現高精準度畫面凍結預警與主動式防凍調控。
+      建構於真實 <strong>mediasoup v3 WebRTC SFU</strong> 與 Linux 核心 <strong>tc-netem</strong> 實測平台：
+      徹底排除 SSRC 1234 探測流稀釋與播放層洩漏，以 45 維尺度不變因果特徵實現跨影片、跨協定（UDP vs. TCP）與
+      <strong>CIF→720p HD 零樣本</strong>視訊凍結預測，並透過 <strong>16-bit 二進位條碼幀對齊</strong>完成 5 輪配對閉環防凍實證。
     </p>
-
     <div class="hero-actions">
-      <a href="#comparison-4charts" class="btn btn-primary">📊 查看「有模型 vs. 原本沒模型」4 張對比圖</a>
-      <a href="assets/WebRTC_Transport_Aware_QoE_Presentation.pptx" download class="btn btn-primary" style="background:#059669;">📑 下載 12 頁完整報告投影片 (.pptx)</a>
-      <a href="assets/data/transport_qoe_5min_ngrok.csv" download class="btn btn-secondary">📥 下載 5 分鐘實測 CSV 資料集</a>
+      <a class="btn-primary" href="IEEE_Transport_Aware_WebRTC_QoE_Paper.pdf" target="_blank">📑 下載 8 頁 IEEE 論文 (PDF)</a>
+      <a class="btn-secondary" href="IEEE_Transport_Aware_WebRTC_QoE_Paper.tex" target="_blank">📝 Overleaf IEEEtran (.tex)</a>
+      <a class="btn-secondary" href="https://github.com/liu20001107/webrtc-qoe-ml" target="_blank">💻 GitHub Repository</a>
     </div>
 
     <div class="kpi-grid">
-      <div class="kpi-card green">
-        <div class="kpi-val">71.9% → 15.8%</div>
-        <div class="kpi-label">畫面凍結率大幅下降 (-56.1%)</div>
-        <div class="kpi-desc">接上預訓練 RF 模型主動壓制佇列溢位，在 Foreman 實測減少近 4/5 畫面卡頓，平均凍結時長縮短 88%。</div>
+      <div class="kpi">
+        <div class="kpi-val blue">98.81%</div>
+        <div class="kpi-label">未知高動態盲測 ROC-AUC</div>
+        <div class="kpi-sub">football_cif.y4m (n=384)｜擁塞灰區單獨達 90.47%</div>
       </div>
-      <div class="kpi-card">
-        <div class="kpi-val">93.04% F1</div>
-        <div class="kpi-label">RF-Pro 強化版凍結預測準確度</div>
-        <div class="kpi-desc">於 1,020 筆跨協定與跨影片真實樣本上達 95.70% ROC-AUC、94.92% Precision（遠勝傳統掉包規則之 63.63%）。</div>
+      <div class="kpi">
+        <div class="kpi-val green">96.11%</div>
+        <div class="kpi-label">CIF → 720p HD 零樣本 AUC</div>
+        <div class="kpi-sub">9× 像素面積放大、零重新訓練 (n=288, F1 83.21%)</div>
       </div>
-      <div class="kpi-card purple">
-        <div class="kpi-val">89.24% F1</div>
-        <div class="kpi-label">提前 1.5 秒預警下一窗凍結 (t → t+1)</div>
-        <div class="kpi-desc">透過 EMA-3 滑動趨勢、ΔJB Delay 斜率與相對碼率驟降比，在卡頓發生前 1.5 秒精準預警。</div>
+      <div class="kpi">
+        <div class="kpi-val amber">−96.0%</div>
+        <div class="kpi-label">極端階段視覺凍結率下降</div>
+        <div class="kpi-sub">50.0% → 2.0% (5/5 全勝, p₁=0.0295, d=−1.17)</div>
       </div>
-      <div class="kpi-card amber">
-        <div class="kpi-val">7.1% → 92.9%</div>
-        <div class="kpi-label">跨傳輸層 (TCP) 預測 F1 躍升</div>
-        <div class="kpi-desc">證明傳統僅看掉包/NACK 的模型在可靠傳輸下完全失效，而論文 Transport-Aware 模型維持 92.86% 高準確率。</div>
+      <div class="kpi">
+        <div class="kpi-val purple">2.6% → 93.1%</div>
+        <div class="kpi-label">跨傳輸層 TCP 凍結偵測 F1</div>
+        <div class="kpi-sub">+90.5 pp 突破 TCP HOL 遮蔽掉包之盲區</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val">3.37 ms</div>
+        <div class="kpi-label">單核 CPU 即時推論延遲</div>
+        <div class="kpi-sub">HistGBDT-Pro｜僅佔 1.5s 週期 0.22%、免解密 SRTP</div>
       </div>
     </div>
   </header>
 
-  <!-- Section 1: 4 Split Charts -->
-  <section id="comparison-4charts">
-    <h2 class="section-title">🔥 「有預訓練模型」vs.「原本沒模型」正面對決（4 張獨立高解析度圖表）</h2>
-    <p class="section-desc">
-      在相同 Linux 核心 <code>tc netem</code> 頻寬受限瓶頸（<code>12 Mbps → 2.2 Mbps → 1.2 Mbps → 750 Kbps</code>）與 3 部不同動態複雜度標準測試影片（<code>Foreman</code>、<code>Bus</code>、<code>Football</code>）下，對比「原本沒模型」與「接上預訓練 RF 模型主動防凍調控」之實測結果（點擊任一圖表可放大檢視 300 DPI 原圖）：
+  <section id="results">
+    <h2 class="sec-title">1. 模型跨驗證層級與 720p HD 零樣本泛化表現 (Tables II–IV)</h2>
+    <p class="sec-desc">
+      所有模型皆嚴格禁止播放層特徵（零目標洩漏），採用逐 SSRC 分組交叉驗證、跨影片 LORO 與嵌套內層門檻校準（凍結門檻 &tau;* = 0.49），並於完全未見的 <code>football_cif.y4m</code> 與 <code>1280×720 HD</code> 實測流盲測。
     </p>
-
-    <div class="split-grid">
-      <div class="chart-card">
-        <h3>圖 1：畫面凍結發生率對比 (Freeze Rate %)</h3>
-        <p>有 RF 模型主動預警調控後，Foreman 凍結率由 <b>71.9% 暴降至 15.8%</b>，Bus 由 77.2% 降至 52.6%，Football 由 73.7% 降至 56.1%。</p>
-        <div class="chart-img-wrap" onclick="openLightbox('assets/charts/split_1_freeze_rate.png')">
-          <img src="assets/charts/split_1_freeze_rate.png" alt="圖 1 畫面凍結率對比" />
-        </div>
-      </div>
-
-      <div class="chart-card">
-        <h3>圖 2：媒體緩衝區延遲對比 (JitterBufferDelay ms)</h3>
-        <p>主動抑制發送端碼率避免緩衝區積壓，使 Football 的 JitterBufferDelay 由 <b>885.1 ms 大降 63% 至 326.1 ms</b>。</p>
-        <div class="chart-img-wrap" onclick="openLightbox('assets/charts/split_2_jitter_buffer_delay.png')">
-          <img src="assets/charts/split_2_jitter_buffer_delay.png" alt="圖 2 媒體緩衝區延遲對比" />
-        </div>
-      </div>
-
-      <div class="chart-card">
-        <h3>圖 3：網路排隊延遲 (RTT ms) 對比</h3>
-        <p>消除佇列塞爆（Bufferbloat），使 Foreman 與 Bus 的往返排隊延遲分別由 <b>934 ms → 372 ms (-60%)</b> 與 <b>990 ms → 348 ms (-65%)</b>。</p>
-        <div class="chart-img-wrap" onclick="openLightbox('assets/charts/split_3_queueing_rtt.png')">
-          <img src="assets/charts/split_3_queueing_rtt.png" alt="圖 3 網路排隊延遲對比" />
-        </div>
-      </div>
-
-      <div class="chart-card">
-        <h3>圖 4：凍結預警準確度對比 (F1-Score &amp; ROC-AUC)</h3>
-        <p>在全部 1,020 筆樣本上，強化版 <b>RF-Pro (93.0% F1 / 95.7% AUC)</b> 與 <b>MLP-Pro (92.2% F1)</b> 全面勝出傳統無模型單一門檻規則。</p>
-        <div class="chart-img-wrap" onclick="openLightbox('assets/charts/split_4_prediction_accuracy.png')">
-          <img src="assets/charts/split_4_prediction_accuracy.png" alt="圖 4 凍結預警準確度對比" />
-        </div>
-      </div>
-    </div>
 
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th>測試影片 (Xiph/ITU 標準序列)</th>
-            <th>控制模式</th>
-            <th>畫面凍結率 (Freeze Rate)</th>
-            <th>單窗平均凍結時長</th>
-            <th>緩衝區延遲 (JitterBuffer)</th>
-            <th>網路排隊延遲 (RTT)</th>
-            <th>平均幀率 (FPS)</th>
-            <th>累計溢位掉包數</th>
+            <th>驗證協議 / 模型</th>
+            <th>Accuracy</th>
+            <th>Precision</th>
+            <th>Recall</th>
+            <th>F1-Score</th>
+            <th>ROC-AUC</th>
+            <th>CPU 延遲</th>
           </tr>
         </thead>
         <tbody>
+          <tr><td>6-Fold Stream-Grouped CV (t→t) — Ensemble-Pro</td><td>96.79%</td><td>93.16%</td><td>91.21%</td><td>92.18%</td><td>99.04%</td><td>39 ms</td></tr>
+          <tr><td>6-Fold CV Proactive Next-Window (t→t+1) — HistGBDT-Pro</td><td>96.88%</td><td>94.66%</td><td>89.86%</td><td>92.20%</td><td>99.03%</td><td><strong>3.37 ms</strong></td></tr>
+          <tr><td>Cross-Video LORO (Foreman ↔ Bus) — Ensemble-Pro</td><td>92.62%</td><td>82.08%</td><td>82.43%</td><td>82.25%</td><td>96.49%</td><td>39 ms</td></tr>
+          <tr><td>Blind Holdout (Football CIF) — Rule: Loss &gt; 2%</td><td>71.35%</td><td>60.00%</td><td>5.36%</td><td class="tag-bad">9.84%</td><td>51.27%</td><td>—</td></tr>
+          <tr><td>Blind Holdout (Football CIF) — Rule: RTT &gt; 400ms</td><td>79.69%</td><td>86.96%</td><td>35.71%</td><td>50.63%</td><td>91.37%</td><td>—</td></tr>
+          <tr class="highlight"><td>Blind Holdout (Football CIF, n=384) — RF-Pro (RF+ET)</td><td>93.23%</td><td>91.35%</td><td>84.82%</td><td>87.96%</td><td>98.81%</td><td>36 ms</td></tr>
+          <tr class="highlight"><td>Blind Holdout (Football CIF, n=384) — Ensemble-Pro</td><td>92.97%</td><td>89.72%</td><td>85.71%</td><td>87.67%</td><td>98.74%</td><td>39 ms</td></tr>
+          <tr><td>Blind Holdout — Congested Gray Zone Only (n=96)</td><td>83.33%</td><td>—</td><td>—</td><td>63.64%</td><td class="tag-good">90.47%</td><td>39 ms</td></tr>
+          <tr class="highlight"><td>Zero-Shot CIF → 1280×720 HD (n=288) — Ensemble-Next (t+1)</td><td>90.42%</td><td>87.69%</td><td>79.17%</td><td>83.21%</td><td>96.11%</td><td>39 ms</td></tr>
+          <tr class="highlight"><td>Zero-Shot CIF → 1280×720 HD (n=288) — Ensemble-Pro</td><td>89.58%</td><td>85.54%</td><td>79.78%</td><td>82.56%</td><td>95.92%</td><td>39 ms</td></tr>
+          <tr><td>Zero-Shot 720p HD — Hard Regimes Only (n=144, 59% Freeze)</td><td>81.94%</td><td>—</td><td>—</td><td class="tag-good">84.52%</td><td class="tag-good">90.31%</td><td>39 ms</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="closed-loop">
+    <h2 class="sec-title">2. 五輪配對閉環視覺驗證與空間–時間 Pareto 權衡 (Table VI)</h2>
+    <p class="sec-desc">
+      於影片嵌入可見幀號（<code>#001</code>–<code>#300</code>）與 16-bit 二進位條碼（100% 精準 BT.601 幀對齊），在完全不偷看 <code>tc-netem</code> 限制條件下以 AB/BA 交替順序執行 <strong>N = 5 輪獨立配對實測（共 800 幀）</strong>。
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
           <tr>
-            <td rowspan="2"><b>Foreman</b><br/><span style="color:#94a3b8;font-size:0.8rem;">中動態人物與工地轉場</span></td>
-            <td class="hl-red">🔴 原本沒模型 (Baseline)</td>
-            <td class="hl-red">71.93%</td>
-            <td>1588.9 ms</td>
-            <td>349.5 ms</td>
-            <td>933.5 ms</td>
-            <td>5.58 FPS</td>
-            <td>987 封包</td>
+            <th>指標 (N = 5 配對輪次，800 幀)</th>
+            <th>Without ML (Mean ± SD)</th>
+            <th>With Trained ML (Mean ± SD)</th>
+            <th>相對變化 (勝率)</th>
+            <th>配對檢定 p-value (Cohen's d)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight">
+            <td>極端階段視覺凍結率 (Severe Freeze %)</td>
+            <td>50.0% ± 38.9%</td>
+            <td class="tag-good">2.0% ± 4.5%</td>
+            <td class="tag-good">−96.0% (5/5 全勝，4 輪 0%)</td>
+            <td>p₁ = 0.0295* (d = −1.17)</td>
+          </tr>
+          <tr class="highlight">
+            <td>整體視覺凍結率 (Overall Freeze %)</td>
+            <td>15.0% ± 10.9%</td>
+            <td class="tag-good">5.0% ± 7.1%</td>
+            <td class="tag-good">−66.7% (5/5 全勝)</td>
+            <td>p₁ = 0.0323* (d = −1.13)</td>
           </tr>
           <tr>
-            <td class="hl-green">🟢 有 RF 模型主動防凍</td>
-            <td class="hl-green">15.79% (-56.1%)</td>
-            <td class="hl-green">185.3 ms (-88%)</td>
-            <td class="hl-green">235.5 ms (-33%)</td>
-            <td class="hl-green">372.1 ms (-60%)</td>
-            <td class="hl-blue">13.56 FPS (2.4x)</td>
-            <td class="hl-green">33 封包 (-96.7%)</td>
+            <td>極端階段有效視覺幀率 (Severe Visual FPS)</td>
+            <td>18.1 ± 14.5 fps</td>
+            <td class="tag-good">27.9 ± 1.5 fps</td>
+            <td class="tag-good">+54.2% (標準差降 89.4%)</td>
+            <td>p = 0.207 (d = +0.67)</td>
           </tr>
           <tr>
-            <td rowspan="2"><b>Bus</b><br/><span style="color:#94a3b8;font-size:0.8rem;">高細節街景公車橫移</span></td>
-            <td class="hl-red">🔴 原本沒模型 (Baseline)</td>
-            <td class="hl-red">77.19%</td>
-            <td>1034.4 ms</td>
-            <td>545.1 ms</td>
-            <td>990.2 ms</td>
-            <td>5.21 FPS</td>
-            <td>688 封包</td>
+            <td>整體空間畫質 PSNR (Overall PSNR)</td>
+            <td>30.30 ± 0.37 dB</td>
+            <td>30.07 ± 0.25 dB</td>
+            <td>−0.76% (統計無顯著差異)</td>
+            <td>p = 0.301 (n.s.)</td>
           </tr>
           <tr>
-            <td class="hl-green">🟢 有 RF 模型主動防凍</td>
-            <td class="hl-green">52.63% (-24.6%)</td>
-            <td class="hl-green">452.2 ms (-56%)</td>
-            <td class="hl-green">318.6 ms (-42%)</td>
-            <td class="hl-green">347.7 ms (-65%)</td>
-            <td class="hl-blue">10.24 FPS (2.0x)</td>
-            <td class="hl-green">21 封包 (-96.9%)</td>
+            <td>整體結構相似度 SSIM (Overall SSIM)</td>
+            <td>0.842 ± 0.017</td>
+            <td>0.837 ± 0.005</td>
+            <td>−0.66% (統計無顯著差異)</td>
+            <td>p = 0.518 (n.s.)</td>
           </tr>
           <tr>
-            <td rowspan="2"><b>Football</b><br/><span style="color:#94a3b8;font-size:0.8rem;">極高動態美式足球賽事</span></td>
-            <td class="hl-red">🔴 原本沒模型 (Baseline)</td>
-            <td class="hl-red">73.68%</td>
-            <td>1054.0 ms</td>
-            <td>885.1 ms</td>
-            <td>600.6 ms</td>
-            <td>6.27 FPS</td>
-            <td>1,356 封包</td>
-          </tr>
-          <tr>
-            <td class="hl-green">🟢 有 RF 模型主動防凍</td>
-            <td class="hl-green">56.14% (-17.5%)</td>
-            <td class="hl-green">546.7 ms (-48%)</td>
-            <td class="hl-green">326.1 ms (-63%)</td>
-            <td class="hl-green">402.3 ms (-33%)</td>
-            <td class="hl-blue">9.36 FPS (+49%)</td>
-            <td class="hl-green">31 封包 (-97.7%)</td>
+            <td>擁塞階段 PSNR (Congested PSNR Trade-off)</td>
+            <td>27.36 ± 0.35 dB</td>
+            <td>26.29 ± 0.24 dB</td>
+            <td>−1.08 dB (主動降階換取零凍結)</td>
+            <td>p = 0.007 (d = −2.31)</td>
           </tr>
         </tbody>
       </table>
     </div>
   </section>
 
-  <!-- Section 2: Tabbed Deep-Dive Gallery -->
-  <section id="deep-analysis">
-    <h2 class="section-title">📈 論文核心實驗與深度視覺化圖庫</h2>
-    <p class="section-desc">切換下方分頁可檢視 5 分鐘連續循環時序分析、RF-Pro vs. MLP-Pro 訓練評估、跨傳輸層特徵位移以及跨影片泛化測試：</p>
+  <section id="figures">
+    <h2 class="sec-title">3. 300 DPI IEEE 論文圖表（點擊圖片可放大檢視）</h2>
+    <p class="sec-desc">全套圖表均已移除內部重複標題，對應論文 Fig. 1 ～ Fig. 11 之真實實驗結果。</p>
 
-    <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab(event, 'tab-ml')">1. 強化版 RF-Pro vs. MLP-Pro 評估與 Top-12 特徵</button>
-      <button class="tab-btn" onclick="switchTab(event, 'tab-transport')">2. 跨傳輸層 (UDP / QUIC / TCP) 特徵重要度位移</button>
-      <button class="tab-btn" onclick="switchTab(event, 'tab-5min')">3. 5 分鐘 (300 秒 / 5 輪循環) 時序動態曲線</button>
-      <button class="tab-btn" onclick="switchTab(event, 'tab-crossvideo')">4. 3 部未知新影片跨影片泛化測試</button>
-      <button class="tab-btn" onclick="switchTab(event, 'tab-arch')">5. 系統架構與運作流程圖</button>
-    </div>
+    <div class="fig-grid">
+      <div class="fig-card wide">
+        <div class="fig-img-box"><img src="assets/charts/Fig11_MultiRun_Stats_and_720p_Generalization.png" alt="Fig 11" /></div>
+        <div class="fig-cap"><strong>Fig. 11.</strong> (a) N = 5 獨立配對閉環統計顯著性驗證（含 5 輪散點分佈，嚴重凍結率 −96.0%、5/5 全勝）；(b) CIF 訓練模型零重新訓練遷移至 1280×720 HD（ROC-AUC 達 95.9%–96.1%）。</div>
+      </div>
 
-    <div id="tab-ml" class="tab-pane active">
-      <h3 style="margin-bottom:8px;">強化版 RF-Pro (800 棵集成決策樹) vs. Deep MLP-Pro (128-64-32) 評估結果</h3>
-      <p style="color:var(--text-muted);margin-bottom:14px;">結合 22 個純傳輸與緩衝時序特徵，於 1,020 筆樣本執行 5-Fold 分層交叉驗證，並展示 Top-12 關鍵預測特徵排序：</p>
-      <div class="chart-img-wrap" onclick="openLightbox('assets/charts/qoe_ml_model_comparison_roc_cm.png')">
-        <img src="assets/charts/qoe_ml_model_comparison_roc_cm.png" alt="RF-Pro vs MLP-Pro 模型評估" />
+      <div class="fig-card wide">
+        <div class="fig-img-box"><img src="assets/charts/Fig9_WithoutML_vs_WithML_Visual_PSNR.png" alt="Fig 9" /></div>
+        <div class="fig-cap"><strong>Fig. 9.</strong> 真實 WebRTC 接收畫面矩陣與極端頻寬 6 格連拍（每 0.25s）：無 ML 基準連續 6 幀完全卡死於 <code>#146</code>（1.25 秒凍結），有訓練 ML 主動控管則順暢推進（<code>#152 → #186</code>）。</div>
+      </div>
+
+      <div class="fig-card">
+        <div class="fig-img-box"><img src="assets/charts/Fig2_ROC_Curves_RF_MLP.png" alt="Fig 2" /></div>
+        <div class="fig-cap"><strong>Fig. 2.</strong> 未知高動態影片 <code>football_cif.y4m</code> 盲測之 ROC 與 Precision–Recall 曲線（含困難階段專屬曲線 AUC = 0.957 與傳統規則基線）。</div>
+      </div>
+
+      <div class="fig-card">
+        <div class="fig-img-box"><img src="assets/charts/Fig4_Feature_Importance_Shift.png" alt="Fig 4" /></div>
+        <div class="fig-cap"><strong>Fig. 4.</strong> 真實 UDP 與 TCP 間之特徵歸因位移，以及跨協定 TCP 凍結偵測 F1 對比（Loss/NACK 單一特徵 2.6% vs. Transport-Aware 集成 93.1%）。</div>
+      </div>
+
+      <div class="fig-card">
+        <div class="fig-img-box"><img src="assets/charts/Fig1_Telemetry_TimeSeries.png" alt="Fig 1" /></div>
+        <div class="fig-cap"><strong>Fig. 1.</strong> 未知高動態盲測四階段即時傳輸遙測（Bitrate / FPS / RTT / Jitter / JB Delay / QP）與 Ensemble-Pro 凍結機率追蹤曲線。</div>
+      </div>
+
+      <div class="fig-card">
+        <div class="fig-img-box"><img src="assets/charts/Fig10_WithoutML_vs_WithML_PSNR_Curves.png" alt="Fig 10" /></div>
+        <div class="fig-cap"><strong>Fig. 10.</strong> 閉環實測四階段對齊 PSNR、SSIM、實拍幀號推進斜率（水平線＝凍結）、以及 RTT 與線上 ML 風險曲線。</div>
+      </div>
+
+      <div class="fig-card">
+        <div class="fig-img-box"><img src="assets/charts/Fig5_Transport_Degradation_Curves.png" alt="Fig 5" /></div>
+        <div class="fig-cap"><strong>Fig. 5.</strong> UDP 與 TCP 跨四網路階段 QoE 劣化曲線（Mean ± 95% CI, n = 1,152），清楚展示 TCP HOL 阻塞所導致之 RTT 劇增與 85% 凍結率。</div>
+      </div>
+
+      <div class="fig-card">
+        <div class="fig-img-box"><img src="assets/charts/Fig6_Calibration_Threshold_Curves.png" alt="Fig 6" /></div>
+        <div class="fig-cap"><strong>Fig. 6.</strong> (a) 機率校準可靠性曲線（Brier Score 0.042–0.044）；(b) 決策門檻敏感度高原（&tau; &isin; [0.18, 0.75] 維持 87%–90% F1）。</div>
+      </div>
+
+      <div class="fig-card">
+        <div class="fig-img-box"><img src="assets/charts/Fig3_Confusion_Matrices.png" alt="Fig 3" /></div>
+        <div class="fig-cap"><strong>Fig. 3.</strong> Ensemble-Pro 於 (a) 6-Fold 逐串流分組 CV 與 (b) 未知 <code>football_cif.y4m</code> 盲測之列正規化混淆矩陣。</div>
       </div>
     </div>
+  </section>
 
-    <div id="tab-transport" class="tab-pane">
-      <h3 style="margin-bottom:8px;">跨傳輸層協定 (UDP vs. QUIC vs. TCP) 凍結預測特徵重要度位移</h3>
-      <p style="color:var(--text-muted);margin-bottom:14px;">驗證論文核心發現：在可靠傳輸 (TCP) 下，OS 底層重傳掩蓋了 RTP 掉包與 NACK，使關鍵預測指標轉移至 <code>JitterBufferDelay (32.93%)</code> 與 <code>Jitter (22.56%)</code>：</p>
-      <div class="chart-img-wrap" onclick="openLightbox('assets/charts/qoe_transport_feature_importance.png')">
-        <img src="assets/charts/qoe_transport_feature_importance.png" alt="跨傳輸層特徵重要度位移" />
-      </div>
-    </div>
+  <section id="artifacts">
+    <h2 class="sec-title">4. 論文原檔、資料集、預訓練模型與可重現程式碼下載</h2>
+    <p class="sec-desc">所有數據、模型權重與實驗腳本皆完整開源，可供重現每一個表格數字與圖表。</p>
 
-    <div id="tab-5min" class="tab-pane">
-      <h3 style="margin-bottom:8px;">WebRTC 5 分鐘 (300 秒 / 5 輪循環) 真實 Linux tc-netem 網路損傷時序圖</h3>
-      <p style="color:var(--text-muted);margin-bottom:14px;">每 60 秒完成一輪四階段網路損傷循環（0% → 3.5% → 7.5% → 14% 掉包），完整記錄 570 筆時間視窗之碼率、FPS、掉包、NACK、緩衝延遲與凍結時長：</p>
-      <div class="chart-img-wrap" onclick="openLightbox('assets/charts/qoe_5min_timeseries_curves.png')">
-        <img src="assets/charts/qoe_5min_timeseries_curves.png" alt="5 分鐘時序分析圖" />
-      </div>
-    </div>
-
-    <div id="tab-crossvideo" class="tab-pane">
-      <h3 style="margin-bottom:8px;">跨影片泛化測試 (Zero-Retraining Cross-Video Generalization)</h3>
-      <p style="color:var(--text-muted);margin-bottom:14px;">將僅在靜態主播影片 (Akiyo) 上訓練的模型，直接用於預測 Foreman、Bus、Football 三部未知新影片，整體 ROC-AUC 達 95.64%：</p>
-      <div class="chart-img-wrap" onclick="openLightbox('assets/charts/qoe_cross_video_generalization.png')">
-        <img src="assets/charts/qoe_cross_video_generalization.png" alt="跨影片泛化測試圖" />
-      </div>
-    </div>
-
-    <div id="tab-arch" class="tab-pane">
-      <h3 style="margin-bottom:8px;">mediasoup WebRTC SFU 系統架構與自適應控制流程圖</h3>
-      <div class="split-grid" style="margin-top:14px;">
-        <div class="chart-img-wrap" onclick="openLightbox('assets/charts/sfu_architecture_diagram.png')">
-          <img src="assets/charts/sfu_architecture_diagram.png" alt="SFU 架構圖" />
+    <div class="dl-grid">
+      <div class="dl-card">
+        <div>
+          <h4>📑 IEEE 論文完整文件</h4>
+          <p>8 頁標準雙欄跨欄大圖 IEEE 會議論文 PDF，以及可直接匯入 Overleaf 編譯的 IEEEtran LaTeX 原始碼。</p>
         </div>
-        <div class="chart-img-wrap" onclick="openLightbox('assets/charts/sfu_simple_flowchart.png')">
-          <img src="assets/charts/sfu_simple_flowchart.png" alt="SFU 控制流程圖" />
+        <div class="dl-links">
+          <a href="IEEE_Transport_Aware_WebRTC_QoE_Paper.pdf" target="_blank">Paper PDF (8 Pages)</a>
+          <a href="IEEE_Transport_Aware_WebRTC_QoE_Paper.tex" target="_blank">IEEEtran .tex</a>
+        </div>
+      </div>
+
+      <div class="dl-card">
+        <div>
+          <h4>📂 校準版實測資料集 (CSV / JSON)</h4>
+          <p>包含 1,152 筆訓練視窗、384 筆 Football 盲測、288 筆 720p HD 零樣本、以及 5 輪閉環 800 幀統計報告。</p>
+        </div>
+        <div class="dl-links">
+          <a href="assets/data/transport_qoe_dataset.csv">Train CSV (1,152)</a>
+          <a href="assets/data/unseen_football_holdout_dataset.csv">Football CSV (384)</a>
+          <a href="assets/data/unseen_720p_hd_holdout_dataset.csv">720p HD CSV (288)</a>
+          <a href="assets/data/multirun_closedloop_5trials_summary.json">5-Trial Stats JSON</a>
+        </div>
+      </div>
+
+      <div class="dl-card">
+        <div>
+          <h4>🤖 預訓練 ML 模型權重 (.joblib)</h4>
+          <p>Scikit-learn 45 維零洩漏模型，可直接載入執行 3.37 ms 即時凍結預測或閉環 WebRTC 調控。</p>
+        </div>
+        <div class="dl-links">
+          <a href="models/gbdt_pro_qoe_model.joblib">HistGBDT-Pro (3.37ms)</a>
+          <a href="models/ensemble_pro_qoe_model.joblib">Ensemble-Pro</a>
+          <a href="models/ensemble_next_window_qoe_model.joblib">Ensemble-Next (t+1)</a>
+          <a href="models/rf_pro_qoe_model.joblib">RF-Pro</a>
+        </div>
+      </div>
+
+      <div class="dl-card">
+        <div>
+          <h4>🐍 可重現實驗與繪圖腳本</h4>
+          <p>從逐 SSRC 採集、特徵工程訓練、720p 零樣本、16-bit 條碼閉環實測到 IEEE 論文自動編譯完整流程。</p>
+        </div>
+        <div class="dl-links">
+          <a href="scripts/collect_transport_qoe_metrics.py">collect_metrics.py</a>
+          <a href="scripts/train_enhanced_qoe_models.py">train_models.py</a>
+          <a href="scripts/test_zero_shot_720p.py">test_720p.py</a>
+          <a href="scripts/run_multirun_closedloop_stats.py">multirun_stats.py</a>
+          <a href="scripts/build_ieee_paper.py">build_ieee_paper.py</a>
         </div>
       </div>
     </div>
   </section>
+</div>
 
-  <!-- Section 3: Methodology -->
-  <section id="methodology">
-    <h2 class="section-title">🧠 強化版模型訓練方法與 22 維因果時序特徵工程</h2>
-    <p class="section-desc">
-      為徹底杜絕目標洩漏（Target Leakage），模型訓練嚴格排除 <code>fps</code> 與 <code>inter_frame_delay</code>，僅使用純傳輸層、緩衝區與重傳指標及其過去視窗 ($t-2, t-1, t$) 之因果趨勢特徵：
-    </p>
+<div id="lightbox" onclick="this.style.display='none'">
+  <img id="lightbox-img" src="" alt="Zoomed Figure" />
+</div>
 
-    <div class="kpi-grid">
-      <div class="kpi-card">
-        <div class="kpi-label">1. 相對碼率驟降比 (Bitrate Drop Ratio)</div>
-        <div class="kpi-desc">計算當下碼率與該串流歷史健康峰值之比值 $\text{Bitrate}_t / \text{PeakBitrate}$，消除不同影片（如靜態主播 vs. 美式足球）天生基礎碼率差異。</div>
-      </div>
-      <div class="kpi-card green">
-        <div class="kpi-label">2. 指數移動平均與斜率 (EMA-3 &amp; Δ)</div>
-        <div class="kpi-desc">提取 <code>rtt_ema3</code>、<code>jb_delay_ema3</code>、<code>nack_ema3</code> 與瞬時斜率 <code>ΔRTT</code>、<code>ΔJB Delay</code>，分辨佇列正在惡化膨脹或排空恢復。</div>
-      </div>
-      <div class="kpi-card purple">
-        <div class="kpi-label">3. 未救回淨掉包數 (Lost − RTX)</div>
-        <div class="kpi-desc">計算 $\max(0, \text{packetsLost} - \text{retransmittedPackets})$，精準區分「已被 RTX 重傳救回之掉包」與「真正導致解碼破圖之缺口」。</div>
-      </div>
-      <div class="kpi-card amber">
-        <div class="kpi-label">4. RF-Pro 軟投票集成 + Deep MLP-Pro</div>
-        <div class="kpi-desc">結合 400 棵 RandomForest + 400 棵 ExtraTrees 進行機率軟投票，並搭配 <code>RobustScaler + MLP(128-64-32)</code> 與最佳 F1 門檻校準。</div>
-      </div>
-    </div>
-  </section>
+<footer>
+  Leak-Free Transport-Aware WebRTC QoE Modeling &amp; Closed-Loop Validation &bull;
+  Multimedia Networking Laboratory, NTUST &bull;
+  <a href="https://github.com/liu20001107/webrtc-qoe-ml" style="color:#60a5fa; text-decoration:none;">github.com/liu20001107/webrtc-qoe-ml</a>
+</footer>
 
-  <!-- Section 4: Datasets & Reproducibility -->
-  <section id="datasets">
-    <h2 class="section-title">📂 開放資料集下載與一鍵重現指令</h2>
-    <p class="section-desc">本專案所有實測 CSV 資料集與訓練腳本皆可直接下載或於伺服器上一鍵重現：</p>
-
-    <div class="hero-actions" style="justify-content:flex-start;margin-bottom:16px;">
-      <a href="assets/data/transport_qoe_5min_ngrok.csv" download class="btn btn-secondary">📊 5 分鐘連續壓測資料集 (570 筆 CSV)</a>
-      <a href="assets/data/transport_qoe_dataset.csv" download class="btn btn-secondary">🌐 跨傳輸協定 UDP/QUIC/TCP 資料集 (243 筆 CSV)</a>
-      <a href="assets/data/cross_video_test_dataset.csv" download class="btn btn-secondary">🎬 跨影片 Foreman/Bus/Football 資料集 (207 筆 CSV)</a>
-      <a href="assets/data/with_vs_without_ml_results.csv" download class="btn btn-secondary">⚡ 有模型 vs. 沒模型實測對比數據 (CSV)</a>
-    </div>
-
-    <h3 style="margin: 22px 0 12px; color: #93c5fd;">🐍 Python 機器學習訓練與實測程式碼 (Source Code &amp; Pre-Trained Models)</h3>
-    <div class="hero-actions" style="justify-content:flex-start;margin-bottom:20px;">
-      <a href="scripts/train_enhanced_qoe_models.py" class="btn btn-primary">🧠 train_enhanced_qoe_models.py (強化版 RF-Pro / MLP-Pro 主訓練程式)</a>
-      <a href="scripts/train_and_plot_qoe_ml.py" class="btn btn-secondary">📈 train_and_plot_qoe_ml.py (基礎模型與跨協定特徵位移分析)</a>
-      <a href="scripts/compare_with_and_without_ml.py" class="btn btn-secondary">🔥 compare_with_and_without_ml.py (有模型 vs. 沒模型主動防凍實測)</a>
-      <a href="scripts/evaluate_cross_video_ml.py" class="btn btn-secondary">🎬 evaluate_cross_video_ml.py (跨影片泛化測試)</a>
-      <a href="scripts/collect_transport_qoe_metrics.py" class="btn btn-secondary">📡 collect_transport_qoe_metrics.py (WebRTC getStats 指標採集)</a>
-      <a href="scripts/tc_netem_ctl.sh" class="btn btn-secondary">🌐 tc_netem_ctl.sh (Linux 核心網路損傷注入)</a>
-    </div>
-
-    <pre><code># 1. 採集跨傳輸協定 (UDP / QUIC / TCP) 真實 Linux tc-netem 損傷數據
-python3 tests/collect_transport_qoe_metrics.py
-
-# 2. 執行 5 分鐘 (300 秒 / 5 輪循環) ngrok 即時網頁演示與數據採集
-python3 tests/live_web_demo.py
-
-# 3. 訓練強化版 RF-Pro 與 Deep MLP-Pro 模型並產出所有 300 DPI 論文圖表
-python3 tests/train_enhanced_qoe_models.py
-
-# 4. 執行「有預訓練模型主動防凍」vs.「原本沒模型」跨影片正面對決實測
-python3 tests/compare_with_and_without_ml.py</code></pre>
-  </section>
-
-  <!-- Lightbox Modal -->
-  <div id="lightbox" onclick="closeLightbox()">
-    <img id="lightbox-img" src="" alt="Full Resolution Chart" />
-  </div>
-
-  <footer>
-    Transport-Aware QoE Modeling for WebRTC — Built with mediasoup SFU, W3C WebRTC Stats API, Linux Kernel tc-netem &amp; Scikit-Learn.
-  </footer>
-
-  <script>
-    function switchTab(ev, tabId) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
-      ev.currentTarget.classList.add('active');
-      document.getElementById(tabId).classList.add('active');
-    }
-
-    function openLightbox(src) {
-      const lb = document.getElementById('lightbox');
-      const img = document.getElementById('lightbox-img');
-      img.src = src;
-      lb.style.display = 'flex';
-    }
-
-    function closeLightbox() {
-      document.getElementById('lightbox').style.display = 'none';
-    }
-  </script>
+<script>
+  document.querySelectorAll('.fig-img-box img').forEach(img => {
+    img.addEventListener('click', () => {
+      document.getElementById('lightbox-img').src = img.src;
+      document.getElementById('lightbox').style.display = 'flex';
+    });
+  });
+</script>
 </body>
 </html>

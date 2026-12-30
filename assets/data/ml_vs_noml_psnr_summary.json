@@ -1,0 +1,90 @@
+{
+  "ml_proactive_triggers": {
+    "Without_ML": 0,
+    "With_Trained_ML": 2
+  },
+  "Without_ML": {
+    "OVERALL": {
+      "aligned_frames": 112,
+      "psnr_mean_db": 29.46,
+      "ssim_mean": 0.8136,
+      "visual_freeze_rate_pct": 23.2,
+      "mean_rtt_ms": 690.3,
+      "mean_jb_delay_ms": 400.9
+    },
+    "good_wan": {
+      "aligned_frames": 28,
+      "psnr_mean_db": 36.17,
+      "ssim_mean": 0.9535,
+      "visual_freeze_rate_pct": 0.0,
+      "effective_visual_fps": 28.4,
+      "mean_rtt_ms": 24.6
+    },
+    "moderate_congestion": {
+      "aligned_frames": 28,
+      "psnr_mean_db": 29.87,
+      "ssim_mean": 0.8566,
+      "visual_freeze_rate_pct": 0.0,
+      "effective_visual_fps": 29.8,
+      "mean_rtt_ms": 475.5
+    },
+    "congested_bottleneck": {
+      "aligned_frames": 28,
+      "psnr_mean_db": 26.12,
+      "ssim_mean": 0.727,
+      "visual_freeze_rate_pct": 32.1,
+      "effective_visual_fps": 30.6,
+      "mean_rtt_ms": 733.1
+    },
+    "severe_impairment": {
+      "aligned_frames": 28,
+      "psnr_mean_db": 25.7,
+      "ssim_mean": 0.7172,
+      "visual_freeze_rate_pct": 60.7,
+      "effective_visual_fps": 20.8,
+      "mean_rtt_ms": 1528.1
+    }
+  },
+  "With_Trained_ML": {
+    "OVERALL": {
+      "aligned_frames": 112,
+      "psnr_mean_db": 29.76,
+      "ssim_mean": 0.8094,
+      "visual_freeze_rate_pct": 18.8,
+      "mean_rtt_ms": 930.8,
+      "mean_jb_delay_ms": 296.8
+    },
+    "good_wan": {
+      "aligned_frames": 28,
+      "psnr_mean_db": 36.12,
+      "ssim_mean": 0.9528,
+      "visual_freeze_rate_pct": 0.0,
+      "effective_visual_fps": 28.4,
+      "mean_rtt_ms": 25.6
+    },
+    "moderate_congestion": {
+      "aligned_frames": 28,
+      "psnr_mean_db": 30.38,
+      "ssim_mean": 0.8586,
+      "visual_freeze_rate_pct": 0.0,
+      "effective_visual_fps": 39.7,
+      "mean_rtt_ms": 658.9
+    },
+    "congested_bottleneck": {
+      "aligned_frames": 28,
+      "psnr_mean_db": 27.64,
+      "ssim_mean": 0.7466,
+      "visual_freeze_rate_pct": 39.3,
+      "effective_visual_fps": 21.8,
+      "mean_rtt_ms": 1253.3
+    },
+    "severe_impairment": {
+      "aligned_frames": 28,
+      "psnr_mean_db": 24.9,
+      "ssim_mean": 0.6794,
+      "visual_freeze_rate_pct": 35.7,
+      "effective_visual_fps": 29.0,
+      "mean_rtt_ms": 1785.6
+    }
+  }
+}

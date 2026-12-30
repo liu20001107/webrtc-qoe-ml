@@ -1,0 +1,61 @@
+{
+  "resolution": "1280x720 (HD 720p, Zero-Shot from 352x288 CIF-Trained Models)",
+  "total_windows": 288,
+  "good_wan_mean_bitrate_kbps": 2005.0,
+  "good_wan_mean_fps": 28.94,
+  "actual_freeze_rate_pct": 30.9,
+  "models": {
+    "Ensemble-Pro (CIF->720p)": {
+      "threshold": 0.49,
+      "accuracy": 89.58,
+      "precision": 85.54,
+      "recall": 79.78,
+      "f1_score": 82.56,
+      "roc_auc": 95.92,
+      "pr_auc": 91.97
+    },
+    "RF-Pro (CIF->720p)": {
+      "threshold": 0.54,
+      "accuracy": 88.89,
+      "precision": 86.08,
+      "recall": 76.4,
+      "f1_score": 80.95,
+      "roc_auc": 95.82,
+      "pr_auc": 91.41
+    },
+    "HistGBDT-Pro (CIF->720p)": {
+      "threshold": 0.365,
+      "accuracy": 88.89,
+      "precision": 82.02,
+      "recall": 82.02,
+      "f1_score": 82.02,
+      "roc_auc": 95.96,
+      "pr_auc": 92.57
+    },
+    "MLP-Pro (CIF->720p)": {
+      "threshold": 0.39,
+      "accuracy": 86.81,
+      "precision": 89.23,
+      "recall": 65.17,
+      "f1_score": 75.32,
+      "roc_auc": 95.34,
+      "pr_auc": 90.94
+    },
+    "Ensemble-Next t+1 (CIF->720p)": {
+      "threshold": 0.41,
+      "accuracy": 90.42,
+      "precision": 87.69,
+      "recall": 79.17,
+      "f1_score": 83.21,
+      "roc_auc": 96.11,
+      "pr_auc": 93.6
+    }
+  },
+  "hard_regimes_only_ensemble": {
+    "n_hard": 144,
+    "freeze_rate_pct": 59.03,
+    "accuracy": 81.94,
+    "f1_score": 84.52,
+    "roc_auc": 90.31
+  }
+}
